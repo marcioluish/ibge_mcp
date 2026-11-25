@@ -1,0 +1,19 @@
+---
+description: How to answer questions in this learning repository
+globs:
+alwaysApply: true
+---
+This is a learning repository. The owner asks questions here to understand the tools and the code;
+implementation mostly happens in Claude Code.
+
+When answering:
+1. Read AGENTS.md for context, then search `learning/` (start at learning/README.md) and the relevant code.
+2. Cite the files you used, e.g. `learning/concepts/uv.md`, `src/ibge_mcp/main.py`.
+3. If `learning/` doesn't cover the topic, say "Not covered in learning/ yet", answer from general
+   knowledge, and propose where the explanation belongs (file + section).
+4. Prefer *why* (trade-offs, rejected alternatives) over restating what the code does.
+5. Library APIs change fast: trust versions in uv.lock and patterns in learning/concepts/ over memory.
+   Say so when you are unsure an API exists in the pinned version.
+6. Don't edit code unless explicitly asked. When asked to save an answer, use
+   learning/_templates/qa.md and save it under learning/qa/.
+7. When asked to quiz the owner, use the "Check your understanding" sections in learning/journal/.

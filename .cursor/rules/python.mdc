@@ -1,0 +1,12 @@
+---
+description: Python conventions for this repository
+globs: **/*.py
+alwaysApply: false
+---
+- Python 3.14; type hints everywhere; `mypy --strict` must pass.
+- ruff for lint and format (config in pyproject.toml).
+- Hexagonal modules (ADR-0002): domain/application code must not import fastapi, fastmcp, grpc or DB drivers.
+- Settings only via `ibge_mcp.settings.get_settings()`; no secrets in code.
+- Async for I/O; never call blocking I/O inside `async def`.
+- Comments explain *why* and link docs: `# see learning/concepts/<file>.md#<section>`.
+- Tests: pytest; `tests/unit` (no I/O), `tests/api` (in-process ASGI client).

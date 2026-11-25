@@ -1,0 +1,34 @@
+# Git hooks that run on every `git commit`. See learning/concepts/code-quality.md#pre-commit
+# ruff and mypy run as *local* hooks through `uv run`, so they use exactly the versions
+# pinned in uv.lock (no drift between your editor, the hook and CI).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files  # stop accidental dataset commits
+        args: ["--maxkb=1024"]
+      - id: detect-private-key       # public repo: block committed keys
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        entry: uv run --frozen mypy
+        language: system
+        types: [python]
+        pass_filenames: false

@@ -1,0 +1,78 @@
+[project]
+name = "ibge_mcp"
+version = "0.1.0"
+description = "Learning project: FastAPI + MCP + LLM agent over massive Brazilian public data"
+readme = "README.md"
+authors = [{ name = "Marcio" }]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.162.0",
+    "pydantic-settings>=2.16.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+# PEP 735 dependency groups: installed by `uv sync`, never shipped to production images.
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.3",
+]
+
+# ---------------------------------------------------------------- ruff
+# see learning/concepts/code-quality.md#ruff
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes (unused imports, undefined names)
+    "I",        # isort (import order)
+    "N",        # pep8-naming
+    "UP",       # pyupgrade (modern syntax for our Python version)
+    "B",        # flake8-bugbear (likely bugs)
+    "C4",       # comprehensions
+    "SIM",      # simplifications
+    "PTH",      # prefer pathlib
+    "RUF",      # ruff-specific
+    "S",        # bandit (security)
+    "ASYNC",    # blocking calls inside async code
+    "PT",       # pytest style
+    "FAST",     # FastAPI-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # `assert` is how pytest works
+
+# ---------------------------------------------------------------- mypy
+# see learning/concepts/code-quality.md#mypy
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+# ---------------------------------------------------------------- pytest
+# see learning/concepts/testing.md
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["ibge_mcp"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
