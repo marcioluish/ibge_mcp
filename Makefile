@@ -1,4 +1,4 @@
-# Shortcuts for common tasks. `make help` lists them. See learning/concepts/uv.md.
+# Shortcuts for common tasks. `make help` lists them. See learning/concepts/make.md.
 .DEFAULT_GOAL := help
 .PHONY: help install run lint format typecheck test check
 

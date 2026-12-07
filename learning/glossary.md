@@ -36,6 +36,7 @@ last_verified: 2026-12-07
 | Load balancer | The single entry point that spreads requests across healthy copies of the app and stops sending traffic to unhealthy ones. |
 | Load shedding | Rejecting extra requests quickly (e.g. 503 from uvicorn's `--limit-concurrency`) so the ones accepted stay fast. |
 | Lockfile | A file (`uv.lock`) pinning the exact version of every direct and transitive dependency, for reproducible installs. |
+| Make | Task menu: `make install`, `make check`, and the other short commands in the `Makefile`. See [concepts/make.md](concepts/make.md). |
 | MCP | *Model Context Protocol*: a standard way to expose tools/data to LLM clients (JSON-RPC based). |
 | Medallion architecture | Data lake layers: **bronze** (raw), **silver** (clean, typed), **gold** (aggregated, query-ready). See [architecture/04-data-pipeline.md](architecture/04-data-pipeline.md). |
 | Mermaid | Text syntax for diagrams inside markdown; rendered by GitHub and by editor extensions. See [ADR-0005](decisions/0005-diagrams-as-code-with-mermaid.md). |
@@ -44,6 +45,7 @@ last_verified: 2026-12-07
 | OpenAPI | Machine-readable description of an HTTP API; FastAPI generates it at `/openapi.json`. |
 | Port / adapter | Hexagonal architecture: a *port* is an interface the core declares (e.g. a repository); an *adapter* implements it with real I/O (Postgres) or exposes the core (HTTP, MCP). |
 | pre-commit | Framework that runs checks as git hooks before each commit. See [concepts/code-quality.md](concepts/code-quality.md#pre-commit). |
+| Phony target (`.PHONY`) | A Make target that is a command, not a file, so Make runs it every time. See [concepts/make.md](concepts/make.md#phony-targets). |
 | Pydantic | Data validation library using type hints; the backbone of FastAPI. |
 | pydantic-settings | Pydantic extension that loads settings from env vars and `.env` files. See [concepts/configuration.md](concepts/configuration.md). |
 | Readiness probe | "Can it serve traffic now?" If it fails, traffic stops being routed to it, but it isn't restarted. |
