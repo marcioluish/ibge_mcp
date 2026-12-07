@@ -3,7 +3,7 @@ title: "C4 level 2 – Containers (the big-picture map)"
 summary: Every runtime block of the target architecture (REST API, MCP server, agent, ingestion jobs, PostgreSQL, MongoDB, MinIO data lake, Grafana LGTM, Phoenix, Bedrock), how they communicate, and the phase in which each one gets built.
 tags: [architecture, diagrams, c4, containers, progress]
 status: living
-last_verified: 2026-11-25
+last_verified: 2026-12-07
 ---
 
 # C4 level 2 – Containers
@@ -20,7 +20,7 @@ flowchart TB
         mcpclients["MCP Inspector, Cursor<br/>P4"]
     end
 
-    subgraph app["ibge_mcp app: modular monolith, split into services in P9"]
+    subgraph app["ibge_mcp app: modular monolith, split into services in P10"]
         api["REST API<br/>FastAPI · P0 / P3"]
         mcp["MCP server<br/>FastMCP · P4"]
         agent["Agent<br/>PydanticAI · P5"]
@@ -30,11 +30,11 @@ flowchart TB
     subgraph storage["Storage"]
         pg[("PostgreSQL<br/>serving layer · P2")]
         lake[("Data lake<br/>MinIO + Parquet · P2")]
-        mongo[("MongoDB<br/>conversations, catalog · P8")]
+        mongo[("MongoDB<br/>conversations, catalog · P9")]
     end
 
     subgraph obs["Observability: open source"]
-        lgtm["Grafana LGTM<br/>metrics, logs, traces · P7"]
+        lgtm["Grafana LGTM<br/>metrics, logs, traces · P8"]
         phoenix["Phoenix<br/>LLM traces · P5"]
     end
 
@@ -47,7 +47,7 @@ flowchart TB
     mcp -->|"ask_analyst tool"| agent
     agent -->|"calls data tools"| mcp
     agent -->|"LLM calls"| bedrock
-    mcp -->|"HTTP, gRPC in P9"| api
+    mcp -->|"HTTP, gRPC in P10"| api
     api -->|"SQL"| pg
     api -->|"DuckDB queries"| lake
     agent -->|"history"| mongo
@@ -72,4 +72,5 @@ flowchart TB
   - The agent then calls the data tools the MCP server exposes.
 - **Data flows one way:** ingestion jobs fill the lake and Postgres, and the API only reads (see [data pipeline](04-data-pipeline.md)).
 - **Dotted arrows are telemetry.** Every block sends traces, metrics and logs, so one question can be followed end to end.
-- **Until P9 these blocks are modules of one app.** The arrows between API, MCP and agent can be function calls at first, and become network calls (HTTP/gRPC) when we split them ([ADR-0002](../decisions/0002-modular-monolith-with-hexagonal-modules.md)).
+- **Until P10 these blocks are modules of one app.** The arrows between API, MCP and agent can be function calls at first, and become network calls (HTTP/gRPC) when we split them ([ADR-0002](../decisions/0002-modular-monolith-with-hexagonal-modules.md)).
+- **Where it runs:** locally in Docker Compose (from 00-04); on AWS ECS Fargate behind a load balancer during Phase 7 study sessions; on local Kubernetes in Phase 12 ([ADR-0007](../decisions/0007-ecs-fargate-deploy-before-kubernetes.md), [deployment-and-scaling](../concepts/deployment-and-scaling.md)).

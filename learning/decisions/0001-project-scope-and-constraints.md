@@ -3,7 +3,7 @@ title: "ADR-0001 – Project scope and constraints"
 summary: Brazilian municipal public data, local-first infrastructure (AWS only for Bedrock/S3), Claude Haiku via config, open-source observability, OAuth2/JWT, and the CLI/MCP interfaces.
 tags: [adr, scope]
 status: append-only
-adr_status: accepted
+adr_status: accepted (decision 2 amended by ADR-0007)
 date: 2026-11-04
 ---
 

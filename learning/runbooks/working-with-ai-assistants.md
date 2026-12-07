@@ -4,7 +4,7 @@ summary: One Claude Code session per roadmap step, started from the repo folder 
 tags: [runbook, claude-code, cursor, workflow, llm]
 related_code: [AGENTS.md, CLAUDE.md, .cursor/rules/]
 status: living
-last_verified: 2026-11-25
+last_verified: 2026-12-07
 ---
 
 # Runbook: working with AI assistants
@@ -46,7 +46,7 @@ Naming them (`-n "00-04 docker"`) makes them easy to find if you ever do.
 | Work | Where | Model / effort |
 |---|---|---|
 | Routine implementation (Docker, CI, endpoints, migrations, tests, docs) | Claude Code | **Sonnet 5.5, high** |
-| Design-heavy steps (data modelling in P1/P2, agent design in P5, service split in P9) | Claude Code | **Opus 5.5, high** |
+| Design-heavy steps (data modelling in P1/P2, agent design in P5, AWS deploy design in P7, service split in P10) | Claude Code | **Opus 5.5, high** |
 | Stuck on a hard bug after one or two attempts | Claude Code, new session | Opus 5.5, high; xhigh only if still stuck |
 | Small mechanical edits (rename, typo, one-line fix) | Claude Code | Haiku 5.5 |
 | Questions: "why is this code like this?", "explain X", quizzes | **Cursor (Ask mode)** | any capable model |
